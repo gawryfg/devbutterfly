@@ -114,18 +114,43 @@ function setupProgress() {
   update();
 }
 
+const cycleTimers = new WeakMap();
+
+function setCycleSpeed(container, speed) {
+  const frames = [...container.querySelectorAll(".cycle-frame")];
+  if (!frames.length) return;
+
+  const previousTimer = cycleTimers.get(container);
+  if (previousTimer) window.clearInterval(previousTimer);
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let currentIndex = reducedMotion ? frames.length - 1 : Number(container.dataset.cycleIndex || 0);
+
+  const showFrame = (index) => {
+    frames.forEach((frame, frameIndex) => frame.classList.toggle("is-active", frameIndex === index));
+    container.dataset.cycleIndex = String(index);
+  };
+
+  showFrame(currentIndex);
+  if (reducedMotion) return;
+
+  const timer = window.setInterval(() => {
+    currentIndex = (currentIndex + 1) % frames.length;
+    showFrame(currentIndex);
+  }, (speed * 1000) / frames.length);
+  cycleTimers.set(container, timer);
+}
+
 function setupHeroInteraction() {
   const visual = document.querySelector("#heroVisual");
   const pulseButton = document.querySelector("#pulseButton");
   if (!visual || !pulseButton) return;
+  setCycleSpeed(visual, 12);
 
   pulseButton.addEventListener("click", () => {
     const pressed = pulseButton.getAttribute("aria-pressed") === "true";
     pulseButton.setAttribute("aria-pressed", String(!pressed));
-    visual.classList.toggle("accelerated", !pressed);
-    visual.querySelectorAll(".wing").forEach((wing) => {
-      wing.style.animationDuration = pressed ? "2.8s" : ".7s";
-    });
+    setCycleSpeed(visual, pressed ? 12 : 4.8);
     pulseButton.lastChild.textContent = pressed ? " Sentir o ritmo" : " Ritmo acelerado";
   });
 
@@ -156,7 +181,7 @@ function setupSimulator() {
     results.growth.textContent = formatSigned(growth);
     results.time.textContent = formatSigned(time);
     results.mass.textContent = formatSigned(mass);
-    butterfly.style.setProperty("--flap-speed", `${Math.max(0.36, 1.55 - delta * 0.2)}s`);
+    setCycleSpeed(butterfly, Math.max(4.2, 10.8 - delta * 1.25));
     butterfly.style.transform = `scale(${1 + delta * 0.014})`;
   };
 

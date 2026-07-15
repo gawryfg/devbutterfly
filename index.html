@@ -18,8 +18,8 @@
       rel="icon"
       href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%23101c2b%22/><path d=%22M30 31C18 7 2 10 7 29c3 12 15 12 23 5M34 31C46 7 62 10 57 29c-3 12-15 12-23 5M32 29v21%22 fill=%22none%22 stroke=%22%23ff7a4f%22 stroke-width=%224%22 stroke-linecap=%22round%22/></svg>"
     />
-    <link rel="stylesheet" href="styles.css" />
-    <script src="app.js" defer></script>
+    <link rel="stylesheet" href="styles.css?v=7" />
+    <script src="app.js?v=4" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -78,54 +78,12 @@
           </div>
           <div class="orbit orbit-one"></div>
           <div class="orbit orbit-two"></div>
-          <svg class="hero-butterfly" viewBox="0 0 720 600">
-            <defs>
-              <linearGradient id="wingWarm" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#ffce66" />
-                <stop offset="0.5" stop-color="#ff7952" />
-                <stop offset="1" stop-color="#e83e70" />
-              </linearGradient>
-              <linearGradient id="wingCool" x1="1" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#8ce8dc" />
-                <stop offset="0.55" stop-color="#3ca7bd" />
-                <stop offset="1" stop-color="#4c5dbb" />
-              </linearGradient>
-              <radialGradient id="wingSpot">
-                <stop offset="0" stop-color="#ffefb2" />
-                <stop offset="0.35" stop-color="#101c2b" />
-                <stop offset="0.55" stop-color="#53c7c8" />
-                <stop offset="1" stop-color="#53c7c8" stop-opacity="0" />
-              </radialGradient>
-              <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
-                <feGaussianBlur stdDeviation="10" result="blur" />
-                <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-              </filter>
-            </defs>
-            <g class="wing wing-left">
-              <path d="M342 292C304 127 171 36 69 87 2 121 44 241 116 295 53 323 42 424 113 456 201 496 309 387 345 321Z" fill="url(#wingCool)" />
-              <path d="M325 282C260 156 168 100 102 121 61 135 80 211 137 261 190 307 270 311 325 306Z" fill="#101c2b" fill-opacity=".13" />
-              <path d="M324 330C261 326 181 350 137 419" fill="none" stroke="#ffefb2" stroke-opacity=".48" stroke-width="3" />
-              <path d="M309 260C247 244 190 204 151 145M282 303C206 300 141 278 94 229" fill="none" stroke="#f8f2e8" stroke-opacity=".3" stroke-width="2" />
-              <circle cx="146" cy="180" r="43" fill="url(#wingSpot)" />
-              <circle cx="182" cy="395" r="27" fill="#ffcf66" fill-opacity=".82" />
-              <circle cx="104" cy="330" r="10" fill="#f8f2e8" fill-opacity=".7" />
-            </g>
-            <g class="wing wing-right">
-              <path d="M378 292C416 127 549 36 651 87 718 121 676 241 604 295 667 323 678 424 607 456 519 496 411 387 375 321Z" fill="url(#wingWarm)" />
-              <path d="M395 282C460 156 552 100 618 121 659 135 640 211 583 261 530 307 450 311 395 306Z" fill="#101c2b" fill-opacity=".13" />
-              <path d="M396 330C459 326 539 350 583 419" fill="none" stroke="#ffefb2" stroke-opacity=".5" stroke-width="3" />
-              <path d="M411 260C473 244 530 204 569 145M438 303C514 300 579 278 626 229" fill="none" stroke="#f8f2e8" stroke-opacity=".3" stroke-width="2" />
-              <circle cx="574" cy="180" r="43" fill="url(#wingSpot)" />
-              <circle cx="538" cy="395" r="27" fill="#5bd5ca" fill-opacity=".8" />
-              <circle cx="616" cy="330" r="10" fill="#f8f2e8" fill-opacity=".7" />
-            </g>
-            <g class="butterfly-body" filter="url(#softGlow)">
-              <path d="M350 216C353 183 338 166 321 150M370 216C367 183 382 166 399 150" fill="none" stroke="#ffefb2" stroke-width="5" stroke-linecap="round" />
-              <ellipse cx="360" cy="294" rx="24" ry="92" fill="#172438" />
-              <ellipse cx="360" cy="215" rx="25" ry="28" fill="#172438" />
-              <path d="M350 241h20M346 266h28M345 291h30M348 316h24M352 340h16" stroke="#ffce66" stroke-opacity=".72" stroke-width="4" />
-            </g>
-          </svg>
+          <div class="hero-cycle" aria-hidden="true">
+            <img class="cycle-frame frame-egg" src="assets/lifecycle/egg.png" alt="" width="720" height="720" />
+            <img class="cycle-frame frame-caterpillar" src="assets/lifecycle/caterpillar.png" alt="" width="720" height="720" />
+            <img class="cycle-frame frame-chrysalis" src="assets/lifecycle/chrysalis.png" alt="" width="720" height="720" />
+            <img class="cycle-frame frame-butterfly" src="assets/lifecycle/butterfly.png" alt="" width="720" height="720" />
+          </div>
           <div class="visual-label label-growth"><span></span> crescimento <strong>↑</strong></div>
           <div class="visual-label label-time"><span></span> desenvolvimento <strong>↓</strong></div>
         </div>
@@ -192,17 +150,12 @@
           <div class="simulator-stage">
             <div class="sim-ring ring-a" aria-hidden="true"></div>
             <div class="sim-ring ring-b" aria-hidden="true"></div>
-            <svg id="simButterfly" class="sim-butterfly" viewBox="0 0 280 220" aria-hidden="true">
-              <g class="sim-wing sim-wing-left">
-                <path d="M132 112C113 46 51 17 20 54c-24 29 15 70 52 74-30 31 3 75 41 49 20-14 25-38 24-60Z" />
-                <circle cx="62" cy="75" r="16" />
-              </g>
-              <g class="sim-wing sim-wing-right">
-                <path d="M148 112c19-66 81-95 112-58 24 29-15 70-52 74 30 31-3 75-41 49-20-14-25-38-24-60Z" />
-                <circle cx="218" cy="75" r="16" />
-              </g>
-              <path class="sim-body" d="M140 77c-10 0-13 19-10 41 3 26 7 46 10 61 3-15 7-35 10-61 3-22 0-41-10-41Z" />
-            </svg>
+            <div id="simButterfly" class="sim-cycle" aria-hidden="true">
+              <img class="cycle-frame frame-egg" src="assets/lifecycle/egg.png" alt="" width="720" height="720" />
+              <img class="cycle-frame frame-caterpillar" src="assets/lifecycle/caterpillar.png" alt="" width="720" height="720" />
+              <img class="cycle-frame frame-chrysalis" src="assets/lifecycle/chrysalis.png" alt="" width="720" height="720" />
+              <img class="cycle-frame frame-butterfly" src="assets/lifecycle/butterfly.png" alt="" width="720" height="720" />
+            </div>
             <div class="sim-results" aria-live="polite">
               <div><span>crescimento</span><strong id="growthResult">+7,8%</strong></div>
               <div><span>desenvolvimento</span><strong id="timeResult">−9,1%</strong></div>
@@ -306,19 +259,53 @@
         <div class="impact-grid">
           <article class="impact-card impact-card-wide reveal">
             <div class="impact-number">01</div>
-            <div class="impact-icon sync-icon" aria-hidden="true"><span></span><span></span></div>
+            <div class="impact-icon sync-icon" aria-hidden="true">
+              <svg viewBox="0 0 120 120">
+                <g class="icon-primary">
+                  <circle cx="27" cy="45" r="6" />
+                  <ellipse cx="27" cy="31" rx="6" ry="10" />
+                  <ellipse cx="27" cy="59" rx="6" ry="10" />
+                  <ellipse cx="13" cy="45" rx="10" ry="6" />
+                  <ellipse cx="41" cy="45" rx="10" ry="6" />
+                  <path d="M27 65v28M27 78c-9-7-15-5-18 2 9 3 15 1 18-2Z" />
+                </g>
+                <g class="icon-secondary">
+                  <path d="M85 49c-8-18-24-14-19-1 3 8 11 10 19 5M91 49c8-18 24-14 19-1-3 8-11 10-19 5M88 47v28M88 47c-4-9-8-12-13-14M88 47c4-9 8-12 13-14" />
+                </g>
+                <path class="icon-gap" d="M47 70h12M67 70h8" />
+              </svg>
+            </div>
             <h3>Sincronia em risco</h3>
             <p>Borboletas e plantas podem responder ao aquecimento em ritmos diferentes, desfazendo encontros ecológicos decisivos.</p>
           </article>
           <article class="impact-card reveal">
             <div class="impact-number">02</div>
-            <div class="impact-icon cycle-icon" aria-hidden="true">↻</div>
+            <div class="impact-icon cycle-icon" aria-hidden="true">
+              <svg viewBox="0 0 120 120">
+                <path class="icon-primary" d="M35 28a40 40 0 0 1 55 12l5-12M90 40l-13-2M85 91a40 40 0 0 1-57-10l-4 13M28 81l13 3" />
+                <g class="icon-secondary">
+                  <circle cx="30" cy="54" r="6" />
+                  <circle cx="59" cy="23" r="6" />
+                  <circle cx="91" cy="63" r="6" />
+                  <circle cx="57" cy="96" r="6" />
+                </g>
+                <circle class="icon-core" cx="60" cy="60" r="14" />
+              </svg>
+            </div>
             <h3>Ciclos redesenhados</h3>
             <p>Emergência antecipada pode alterar o número de gerações e a dinâmica das populações.</p>
           </article>
           <article class="impact-card impact-card-accent reveal">
             <div class="impact-number">03</div>
-            <div class="impact-icon limit-icon" aria-hidden="true"><span></span></div>
+            <div class="impact-icon limit-icon" aria-hidden="true">
+              <svg viewBox="0 0 120 120">
+                <path class="icon-threshold" d="M18 43h84" />
+                <path class="icon-primary" d="M49 70V27a11 11 0 0 1 22 0v43a21 21 0 1 1-22 0Z" />
+                <path class="icon-secondary" d="M60 36v49" />
+                <circle class="icon-secondary-fill" cx="60" cy="86" r="10" />
+                <path class="icon-heat" d="M84 25c8 6-7 12 1 18M94 19c8 6-7 12 1 18" />
+              </svg>
+            </div>
             <h3>Há um limite</h3>
             <p>Perto da tolerância térmica, o ganho de velocidade pode dar lugar a estresse, queda de desempenho e mortalidade.</p>
           </article>
@@ -343,9 +330,7 @@
       <section class="paper-section section" aria-labelledby="paper-title">
         <div class="paper-shell reveal">
           <div class="paper-mark" aria-hidden="true">
-            <svg viewBox="0 0 180 140">
-              <path d="M87 73C62 11 8 21 20 68c7 28 40 29 68 12M93 73c25-62 79-52 67-5-7 28-40 29-68 12M90 67v56" />
-            </svg>
+            <img src="assets/paper/study-icon.png" alt="" width="720" height="720" loading="lazy" />
           </div>
           <div class="paper-copy">
             <span class="paper-journal">JOURNAL OF ANIMAL ECOLOGY · 2026</span>
@@ -356,7 +341,6 @@
           <div class="paper-actions">
             <a class="button button-dark" href="https://doi.org/10.1111/1365-2656.70217" target="_blank" rel="noreferrer">Ver publicação <span aria-hidden="true">↗</span></a>
             <a class="text-link" href="./Schirmer-Developmental plasticity of butterflies- A meta‐analysis of temperature effects-2026-Journal of Animal Ecology.pdf" target="_blank" rel="noreferrer">Abrir PDF</a>
-            <a class="text-link" href="metadata.csv" download>Baixar dados (CSV)</a>
           </div>
         </div>
       </section>

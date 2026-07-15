@@ -17,6 +17,7 @@ Depois, abra `http://localhost:4173`. O servidor é necessário para que o naveg
 - `index.html` — narrativa e conteúdo do site
 - `styles.css` — identidade visual e responsividade
 - `app.js` — animações, simulador térmico e explorador dos dados
+- `assets/lifecycle/` — ilustrações PNG transparentes do ciclo de vida
 - `metadata.csv` — 673 estimativas de efeito da meta-análise
 - PDF do artigo — disponibilizado na seção final
 
